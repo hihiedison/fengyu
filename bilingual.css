@@ -1,0 +1,185 @@
+/* Six bilingual conference slides, scoped to their existing layouts. */
+.bi-en{display:block;font-family:Arial,"Microsoft JhengHei",sans-serif;font-size:.72em;font-weight:400;line-height:1.45;letter-spacing:0;margin-top:3px;color:inherit}
+.bilingual-profile .profile-identity .bi-en{font-size:15px;letter-spacing:0;margin-top:8px}
+#stage .bilingual-profile{grid-template-columns:20% minmax(0,1fr);gap:3%;align-items:stretch}
+#stage .bilingual-profile .profile-heading{margin-bottom:12px}
+.bilingual-profile .resume-grid{grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:22px}
+.bilingual-profile .resume-column{gap:14px}
+.bilingual-profile .resume-section{padding-top:7px}
+.bilingual-profile .resume-section>h2{font-size:17px;line-height:1.25;margin-bottom:7px;display:flex;align-items:baseline;gap:8px;flex-wrap:wrap}
+.bilingual-profile .resume-section>h2 .bi-en{font-size:12px;margin:0}
+.bilingual-profile .resume-rows{font-size:14px;line-height:1.4}
+.bilingual-profile .resume-rows>div{grid-template-columns:minmax(0,1fr) auto;gap:1px 6px;margin:0 0 6px;align-items:start}
+.bilingual-profile .resume-rows dd{font-size:13px}
+.bilingual-profile .resume-entry-en{grid-column:1 / -1;font:11.5px/1.35 Arial,sans-serif;color:#fff;opacity:.86;overflow-wrap:normal}
+.bilingual-profile .resume-entry-en>span:before{content:", "}
+.bilingual-profile .resume-qualification,.bilingual-profile .resume-expertise p{font-size:14px;line-height:1.5;margin:3px 0 8px}
+.bilingual-profile .resume-qualification .bi-en,.bilingual-profile .resume-expertise .bi-en{font-size:11.5px;line-height:1.4}
+
+#stage .bilingual-process{gap:12px}
+.bilingual-process .lead{font-size:18px;line-height:1.5}
+.bilingual-process .lead .bi-en{font-size:13px}
+.bilingual-process .process-track{gap:18px;margin:12px 0}
+.bilingual-process .process-step h2{font-size:22px;line-height:1.4;margin:0 0 10px}
+.bilingual-process .process-step h2 .bi-en{font-size:14px;line-height:1.3;min-height:36px}
+.bilingual-process .process-step p{font-size:16px;line-height:1.5;max-width:none;margin:0}
+.bilingual-process .process-step p .bi-en{font-size:13px;line-height:1.4}
+.bilingual-process .accent-line{font-size:16px;line-height:1.55;margin-top:4px}
+.bilingual-process .accent-line .bi-en{font-size:13px}
+.bilingual-process .process-rail{margin-bottom:16px}
+
+.bilingual-structural .panel-copy{padding:22px}
+.slide.bilingual-structural .film-still-panel .panel-copy{padding:22px}
+.bilingual-structural .panel-copy .eyebrow{letter-spacing:.03em}
+.bilingual-structural .panel-copy h2{font-size:23px;line-height:1.35}
+.bilingual-structural .panel-copy h2 .bi-en{font-size:16px}
+.bilingual-structural .panel-copy>p .bi-en{font-size:14px;line-height:1.45}
+.bilingual-structural .panel-copy small{font-size:12px;line-height:1.4;display:block;margin-top:8px}
+.bilingual-structural .panel-copy small .bi-en{font-size:11px;margin-top:1px}
+
+.bilingual-sankey .floor-area{font-size:21px;line-height:1.4;text-align:right}
+.bilingual-sankey .floor-area .bi-en{font-size:13px;white-space:nowrap}
+.bilingual-sankey .sankey-art{aspect-ratio:2145 / 825!important}
+.bilingual-sankey .sankey-label-en{font-family:Arial,sans-serif;fill:#fff}
+.bilingual-sankey .column .sankey-label-en{fill:#FBE3D6}
+.bilingual-sankey .sankey-stages{align-items:start;gap:12px;font-size:15px!important;line-height:1.4}
+.bilingual-sankey .sankey-stages .bi-en{font-size:11px;line-height:1.35}
+.bilingual-sankey .sankey-footer .source{font-size:10.5px!important;line-height:1.4}
+.bilingual-sankey .sankey-footer .source .bi-en{font-size:10px;margin-top:2px}
+.bilingual-chain .chain-label-en{font-family:Arial,sans-serif}
+.bilingual-chain text[text-anchor="end"]{text-anchor:end!important}
+.bilingual-sankey .diagram-enlarge{display:inline-block;font:11px/1.4 Arial,"Microsoft JhengHei",sans-serif;color:#FBE3D6;text-decoration:underline;text-underline-offset:3px;margin-top:6px}
+/* P17 bilingual labels need their own vertical grid and a thin halo. */
+#stage .bilingual-sankey{padding-top:10px;gap:8px}
+#stage .bilingual-sankey .sankey-heading{align-items:flex-start;gap:16px}
+#stage .bilingual-sankey .floor-area{display:flex;flex-direction:column;align-items:flex-end;gap:3px;margin:0;font-size:20px;line-height:1.3}
+#stage .bilingual-sankey .floor-area br{display:none}
+#stage .bilingual-sankey .floor-area .bi-en{font-size:12px;line-height:1.3;margin:0}
+#stage .bilingual-sankey .diagram-enlarge{margin-top:4px;line-height:1.3}
+#stage .bilingual-sankey .sankey-image{display:block;min-height:0;overflow:visible}
+#stage .bilingual-sankey .sankey-art{display:block;width:100%;height:100%;max-height:none;aspect-ratio:auto!important}
+#stage .bilingual-sankey .sankey-art .node-label{stroke-width:2px}
+#stage .bilingual-sankey .sankey-art .sankey-label-en{stroke-width:1px}
+
+/* P22: two bilingual columns above a reserved footer, with no absolute text. */
+#stage .bilingual-wetwall{display:grid;grid-template-rows:auto minmax(0,1fr) auto;gap:10px;overflow:hidden;padding-block:16px}
+.bilingual-wetwall .redesign-case-subtitle{font-size:19px;line-height:1.4;margin-top:12px}
+.bilingual-wetwall .redesign-case-subtitle-en{font-size:13px;line-height:1.4;margin-top:3px}
+.bilingual-wetwall .wetwall-layout{display:grid;grid-template-columns:minmax(0,43%) minmax(0,1fr);gap:4%;height:100%;min-height:0;align-items:stretch;flex:initial}
+.bilingual-wetwall .wetwall-figure{height:100%;display:grid;grid-template-columns:minmax(0,1.35fr) minmax(0,1fr);grid-template-rows:auto minmax(0,1fr);gap:6px 12px;margin:0;min-height:0}
+.bilingual-wetwall .wetwall-example-title{grid-column:1 / -1;grid-row:1;font-size:19px;line-height:1.35;margin:0}
+.bilingual-wetwall .wetwall-example-title span{display:block;font-size:12px;line-height:1.4;margin:4px 0 0}
+.bilingual-wetwall .wetwall-visual{grid-column:1;grid-row:2;height:100%;min-height:0}
+.bilingual-wetwall .wetwall-legend{grid-column:2;grid-row:2;display:flex;flex-direction:column;justify-content:center;gap:10px;min-height:0}
+.bilingual-wetwall .wetwall-figure figcaption{display:flex;flex-direction:column;align-items:flex-start;gap:10px;font-size:14px;line-height:1.35;margin:0;white-space:normal}
+.bilingual-wetwall figcaption>span{display:block;min-width:0}
+.bilingual-wetwall figcaption .bi-en{font-size:11px;margin-left:24px}
+.bilingual-wetwall .wetwall-definition{font-size:13px;line-height:1.5;margin:0;text-align:left}
+.bilingual-wetwall .wetwall-definition .bi-en{font-size:11px}
+.bilingual-wetwall .wetwall-explanation{display:flex;flex-direction:column;gap:12px;padding-top:0;min-height:0}
+.bilingual-wetwall .wetwall-kicker{font-size:15px;line-height:1.4;margin:0 0 8px}
+.bilingual-wetwall .wetwall-kicker .bi-en{font-size:11.5px}
+.bilingual-wetwall .wetwall-priorities{grid-template-columns:repeat(3,1fr);gap:12px}
+.bilingual-wetwall .wetwall-priorities>div{display:block;padding:8px 6px}
+.bilingual-wetwall .wetwall-priorities>div>span{font-size:12px}
+.bilingual-wetwall .wetwall-priorities h2{font-size:21px;line-height:1.3;margin-top:8px}
+.bilingual-wetwall .wetwall-priorities h2 .bi-en{font-size:12px}
+.bilingual-wetwall .wetwall-next{display:grid;grid-template-columns:minmax(0,1.35fr) minmax(0,1fr);grid-template-rows:auto auto auto;gap:7px 14px;padding-top:10px}
+.bilingual-wetwall .wetwall-next>.wetwall-kicker{grid-column:1;grid-row:1;margin:0}
+.bilingual-wetwall .wetwall-next>h2{grid-column:1;grid-row:2;font-size:20px;line-height:1.35;margin:0;text-wrap:initial}
+.bilingual-wetwall .wetwall-next>h2 .bi-en{font-size:12px;line-height:1.4}
+.bilingual-wetwall .wetwall-case{grid-column:1 / -1;grid-row:3;font-size:15px;line-height:1.45;margin:0}
+.bilingual-wetwall .wetwall-case .bi-en{font-size:11.5px}
+.bilingual-wetwall .wetwall-fourth{grid-column:2;grid-row:1 / span 2;display:grid;grid-template-columns:20px minmax(0,1fr);gap:6px;padding:8px;align-self:start}
+.bilingual-wetwall .wetwall-fourth strong{font-size:22px;line-height:1.3}
+.bilingual-wetwall .wetwall-fourth strong .bi-en{font-size:12px}
+.bilingual-wetwall .wetwall-fourth p{font-size:14px;line-height:1.4}
+.bilingual-wetwall .wetwall-fourth p .bi-en{font-size:11.5px}
+.bilingual-wetwall .redesign-case-footer{grid-template-columns:minmax(0,43%) minmax(0,1fr);gap:8px 4%;padding-top:9px;margin:0;min-height:0}
+.bilingual-wetwall .redesign-lifecycle{font-size:14px;line-height:1.35;gap:7px}
+.bilingual-wetwall .redesign-lifecycle .bi-en{font-size:11.5px;line-height:1.35}
+.bilingual-wetwall .wetwall-takeaway{font-size:15px;line-height:1.5;text-wrap:initial}
+.bilingual-wetwall .wetwall-takeaway .bi-en{font-size:11.5px;line-height:1.4}
+.bilingual-wetwall .wetwall-note{font-size:10.5px;line-height:1.4}
+.bilingual-wetwall .wetwall-note .bi-en{font-size:10px;line-height:1.35;margin-top:2px}
+#stage .bilingual-wetwall .wetwall-priorities>div{display:grid;grid-template-columns:18px minmax(0,1fr);gap:4px;padding:7px 5px;align-items:baseline}
+#stage .bilingual-wetwall .wetwall-priorities h2{margin:0;font-size:20px;line-height:1.3}
+#stage .bilingual-wetwall .wetwall-priorities h2 .bi-en{font-size:12px;line-height:1.35;margin-top:3px}
+#stage .bilingual-wetwall .wetwall-next{gap:6px 12px;padding-top:9px}
+#stage .bilingual-wetwall .wetwall-fourth{padding:7px;gap:4px;align-content:start;grid-template-rows:auto auto}
+#stage .bilingual-wetwall .wetwall-fourth p{margin:0;font-size:13px;line-height:1.35}
+#stage .bilingual-wetwall .wetwall-fourth p .bi-en{font-size:11px;line-height:1.35}
+#stage .bilingual-wetwall .redesign-lifecycle{line-height:1.35;gap:5px}
+#stage .bilingual-wetwall .redesign-lifecycle>span{line-height:1.35}
+#stage .bilingual-wetwall{padding-block-end:8px;gap:8px}
+#stage .bilingual-wetwall .redesign-case-subtitle{margin-top:8px}
+@media(min-width:1350px) and (min-height:900px){
+ .bilingual-profile .resume-rows{font-size:17px}.bilingual-profile .resume-rows dd{font-size:16px}.bilingual-profile .resume-entry-en{font-size:13px}.bilingual-profile .resume-rows>div{margin-bottom:10px}
+ .bilingual-profile .resume-section>h2{font-size:20px}.bilingual-profile .resume-expertise p,.bilingual-profile .resume-qualification{font-size:17px}
+ .bilingual-wetwall .wetwall-kicker{font-size:20px}.bilingual-wetwall .wetwall-priorities h2{font-size:28px}.bilingual-wetwall .wetwall-next>h2{font-size:27px}.bilingual-wetwall .wetwall-case{font-size:20px}.bilingual-wetwall .wetwall-next .bi-en{font-size:15px}
+}
+@media(min-width:761px) and (max-height:740px){
+ #stage .bilingual-profile .profile-heading h1{font-size:30px}
+ #stage .bilingual-profile .profile-heading{margin-bottom:8px}
+ #stage .bilingual-profile .profile-heading .eyebrow{margin-bottom:5px}
+ #stage .bilingual-profile .resume-column{gap:10px}
+ #stage .bilingual-profile .resume-section>h2{font-size:16px;margin-bottom:5px}
+ #stage .bilingual-profile .resume-rows{font-size:13.5px;line-height:1.3}
+ #stage .bilingual-profile .resume-rows dd{font-size:12.5px}
+ #stage .bilingual-profile .resume-rows>div{margin-bottom:3px}
+ #stage .bilingual-profile .resume-entry-en{font-size:11px;line-height:1.3}
+ #stage .bilingual-profile .resume-qualification,#stage .bilingual-profile .resume-expertise p{font-size:13.5px;line-height:1.35;margin-bottom:6px}
+ #stage .bilingual-process{gap:8px}
+ #stage .bilingual-process .process-scene{width:min(100%,170px);aspect-ratio:4 / 3;margin-inline:auto;margin-bottom:16px}
+ #stage .bilingual-process .lead{margin-top:12px}
+ #stage .bilingual-process .process-step h2 .bi-en{min-height:0}
+ #stage .bilingual-process .process-track{margin-block:8px}
+ #stage .bilingual-process .process-rail{margin-bottom:12px}
+}
+@media(min-width:1100px) and (max-height:800px){
+ #stage .bilingual-wetwall .wetwall-example-title span{display:inline;font-size:11px;margin-left:8px}
+ #stage .bilingual-wetwall .wetwall-kicker .bi-en{display:inline;margin-left:8px}
+ #stage .bilingual-wetwall .wetwall-legend{gap:7px}
+ #stage .bilingual-wetwall .wetwall-figure figcaption{gap:7px;font-size:13px}
+ #stage .bilingual-wetwall .wetwall-definition{font-size:12px;line-height:1.4}
+ #stage .bilingual-wetwall .wetwall-definition .bi-en{font-size:11px;line-height:1.35}
+ #stage .bilingual-wetwall .redesign-lifecycle>span .bi-en{display:inline;margin-left:8px}
+}
+@media(max-width:760px) and (orientation:portrait){
+ #stage .bilingual-profile{display:flex;flex-direction:column}.bilingual-profile .profile-photo{height:260px;width:100%;flex:none}.bilingual-profile .resume-grid{grid-template-columns:1fr}
+ #stage .bilingual-wetwall{display:flex;overflow-y:auto;gap:22px}.bilingual-wetwall .wetwall-layout{display:flex;flex-direction:column;height:auto;gap:24px}.bilingual-wetwall .wetwall-figure{height:350px;flex:none;width:100%}.bilingual-wetwall .wetwall-explanation{width:100%}.bilingual-wetwall .redesign-case-footer{grid-template-columns:1fr;gap:14px}
+}
+
+/* P2 tighter bilingual pairing, 20261211 */
+#stage .bilingual-profile .resume-rows{line-height:1.2}
+#stage .bilingual-profile .resume-rows>div{row-gap:0}
+#stage .bilingual-profile .resume-entry-en{line-height:1.15;margin-top:0}
+#stage .bilingual-profile .resume-qualification,#stage .bilingual-profile .resume-expertise p{line-height:1.25}
+#stage .bilingual-profile .resume-qualification .bi-en,#stage .bilingual-profile .resume-expertise .bi-en{line-height:1.2;margin-top:1px}
+#stage .bilingual-profile .profile-identity .bi-en{line-height:1.2;margin-top:4px}
+
+/* P9-14 bilingual route steps */
+#stage .bilingual-material-steps .route>div{padding-right:12px;line-height:1.4}
+#stage .bilingual-material-steps .route b{display:block}
+#stage .bilingual-material-steps .route-step-en{display:block;font-family:Arial,sans-serif;font-size:.78em;font-weight:400;line-height:1.35;margin-top:4px;overflow-wrap:normal;word-break:normal}
+
+/* P9-14 bilingual photo captions */
+#stage .bilingual-material-captions .material-examples figure{grid-template-rows:var(--material-frame-height) auto}
+#stage .bilingual-material-captions .material-examples figcaption{line-height:1.4;margin-top:9px;padding-bottom:3px}
+#stage .bilingual-material-captions .photo-caption-en{display:block;font-family:Arial,sans-serif;font-size:.78em;font-weight:400;line-height:1.35;margin-top:3px;color:var(--paper);overflow-wrap:normal;word-break:normal}
+
+/* P18: full-viewport cinema player; preserve the complete film in both screen ratios. */
+body[data-film=true]:not([data-layout-audit=true]) #presentation{padding:0;grid-template-rows:0 minmax(0,1fr) 0;background:#000}
+body[data-film=true]:not([data-layout-audit=true]) :is(.masthead,.toolbar){visibility:hidden;pointer-events:none}
+body[data-film=true]:not([data-layout-audit=true]) #stage{position:fixed;inset:0;margin:0;z-index:30;background:#000}
+body[data-film=true]:not([data-layout-audit=true]) .kind-video{padding:0;inset:0;transform:none;overflow:hidden;background:#000}
+body[data-film=true]:not([data-layout-audit=true]) .kind-video :is(.video-heading,.video-hint){display:none}
+body[data-film=true]:not([data-layout-audit=true]) .kind-video .video-frame{position:absolute;inset:0;width:100%;height:100%;background:#000}
+.kind-video .video-frame:fullscreen{width:100vw;height:100dvh;background:#000}
+body[data-film=true]:not([data-layout-audit=true]) .kind-video video,.kind-video .video-frame:fullscreen video{width:100%;height:100%;aspect-ratio:auto;object-fit:contain}
+.film-start{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);z-index:3;background:#485b50eb;color:#fff;border:1px solid #fff8;border-radius:12px;padding:16px 24px;font:20px Arial;cursor:pointer}
+.film-start[hidden]{display:none}
+.film-navigation{position:absolute;top:16px;right:16px;display:flex;gap:8px;z-index:2;opacity:0;transition:opacity .2s}
+.video-frame:hover .film-navigation,.film-navigation:focus-within{opacity:1}
+.film-navigation button{background:#0009;color:#fff;border:1px solid #fff6;border-radius:8px;padding:9px 14px;font:15px Arial;cursor:pointer}
+body[data-layout-audit=true] :is(.film-start,.film-navigation){display:none!important}
