@@ -102,8 +102,8 @@
     fields.replaceChildren();
     const page = stage.querySelector(`article[data-page="${sourcePage}"]`);
     const originalPage = draft.querySelector(`article[data-page="${sourcePage}"]`);
-    for (const [key, label] of [['title', '導覽短標'], ['chapter', '頁首章節名稱']]) {
-      if (!page.hasAttribute(`data-${key}`)) continue;
+    for (const [key, label] of [['title', '導覽短標'], ['chapter', '頁首章節名稱'], ['chapterEn', '頁首英文章節名稱']]) {
+      if (page.dataset[key] === undefined) continue;
       if (key === 'chapter' && [1, 6, 18].includes(sourcePage)) continue;
       addField(label, originalPage.dataset[key], value => {
         originalPage.dataset[key] = value;

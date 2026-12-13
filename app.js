@@ -19,7 +19,14 @@
     const page = pages[current];
     const title = titleFor(page);
     page.setAttribute('aria-label', `第 ${current+1} 頁，${title}`);
-    document.querySelector('#chapter').textContent = page.dataset.chapter;
+    const chapter = document.querySelector('#chapter');
+    chapter.textContent = page.dataset.chapter;
+    if (page.dataset.chapterEn) {
+      const english = document.createElement('span');
+      english.lang = 'en';
+      english.textContent = page.dataset.chapterEn;
+      chapter.append(' / ', english);
+    }
     document.querySelector('#short-title').textContent = title;
     document.querySelector('#live').textContent = `第 ${current+1} 頁，共 ${pages.length} 頁。${title}`;
   }
@@ -231,7 +238,7 @@
     playCasePhotoEntry(active ? step : -1);
   }
   const countText = new Map([...stage.querySelectorAll('[data-count]')].map(el => [el, el.textContent.trim()]));
-  let current=-1, animationToken=0, swipeTime=0, heroEntryTimer=null, heroExitTimer=null;
+  let current=-1, animationToken=0, swipeTime=0, heroEntryTimer=null;
   const filmPage = pages.find(p => p.dataset.autoFullscreen === 'true');
   const filmFrame = filmPage?.querySelector('.video-frame');
   const filmVideo = filmPage?.querySelector('video');
@@ -255,11 +262,7 @@
   function show(index) {
     index=Math.max(0,Math.min(pages.length-1,index));if(index===current)return;
     clearTimeout(heroEntryTimer);heroEntryTimer=null;
-    clearTimeout(heroExitTimer);heroExitTimer=null;
-    pages[5].classList.remove('hero-exiting');pages[6].classList.remove('from-hero');
-    document.body.dataset.heroExit='false';
     const previous=current,token=++animationToken;
-    const exitHero=previous===5&&index===6&&!reduce&&pages[5].classList.contains('active');
     if(previous>=0){pages[previous].classList.remove('active');pages[previous].inert=true;pages[previous].setAttribute('aria-hidden','true');pages[previous].querySelectorAll('video').forEach(v=>v.pause());}
     if (previous >= 0 && pages[previous] === filmPage && document.fullscreenElement === filmFrame) {
       document.exitFullscreen().catch(() => {});
@@ -273,10 +276,6 @@
       !page.matches('.kind-cover,.kind-hero,.kind-digital,.kind-chapter,[data-solid-background]')
     );
     document.body.dataset.digital=String(sourcePage===17);document.body.dataset.sankey=String(sourcePage===15);document.body.dataset.flow=String(sourcePage===14);document.body.dataset.chapter=String(sourcePage===18);document.body.dataset.cover=String(index===0);document.body.dataset.hero='false';document.body.dataset.direction=index<previous?'back':'forward';
-    if(exitHero){
-      pages[5].classList.add('hero-exiting');pages[6].classList.add('from-hero');document.body.dataset.heroExit='true';
-      heroExitTimer=setTimeout(()=>{if(token!==animationToken)return;pages[5].classList.remove('hero-exiting');document.body.dataset.heroExit='false';heroExitTimer=null;},1000);
-    }
     pages.forEach((p,i)=>{p.classList.toggle('before',i<index);p.classList.toggle('after',i>index)});
     page.inert=false;page.setAttribute('aria-hidden','false');page.scrollTop=0;
     const materialCopy = page.querySelector('.material-copy');
@@ -293,8 +292,6 @@
     };
     if(previous===4&&index===5&&!reduce){
       heroEntryTimer=setTimeout(()=>{ribbon.classList.remove('visible');activatePage();heroEntryTimer=null;},1300);
-    }else if(exitHero){
-      heroEntryTimer=setTimeout(()=>{activatePage();heroEntryTimer=null;},450);
     }else activatePage();
     syncCoverWave(index === 0);
     syncRibbon(index,previous);

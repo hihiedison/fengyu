@@ -337,12 +337,6 @@ body[data-hero="true"] .slide[data-page="6"]{padding-bottom:100px}
 
 /* P6: slower rising copy, then a rising exit flowing into P7. */
 .slide[data-page="6"].active .cover-copy,.slide[data-page="6"].active .heading{animation-duration:1.5s}
-.slide[data-page="6"].hero-exiting{position:fixed;inset:0;z-index:4;visibility:visible;pointer-events:none;padding-bottom:100px;transition:none;animation:p6-exit-up 1s cubic-bezier(.4,0,.2,1) both}
-.slide.from-hero.active{animation:p7-rise-in 1.15s cubic-bezier(.2,.8,.2,1) both;transition:none}
-.slide.from-hero.active .heading{animation-duration:1.15s}
-body[data-hero-exit="true"] .masthead{visibility:hidden}
-@keyframes p6-exit-up{from{opacity:1;transform:translateY(0)}to{opacity:0;transform:translateY(-65px)}}
-@keyframes p7-rise-in{from{opacity:0;transform:translateY(45px)}to{opacity:1;transform:translateY(0)}}
 
 /* P8: convert the original white paper to real transparency, retaining icon strokes. */
 .slide[data-page="8"] .process-icon{filter:url(#icon-white-transparent);mix-blend-mode:normal}
