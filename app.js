@@ -332,7 +332,7 @@
   async function fullscreen(){try{if(document.fullscreenElement)await document.exitFullscreen();else await document.documentElement.requestFullscreen()}catch(_){document.querySelector('#fullscreen').title='可使用瀏覽器的全螢幕功能'}}
   document.querySelector('#fullscreen').onclick=fullscreen;
   document.addEventListener('keydown',ev=>{
-    if(ev.target.closest?.('#text-editor,#edit-text,input,textarea,select,video,[data-reading-region]')||ev.ctrlKey||ev.metaKey||ev.altKey)return;
+    if(ev.target.closest?.('#text-editor,#edit-text,input,textarea,select,video')||ev.ctrlKey||ev.metaKey||ev.altKey)return;
     if(ev.repeat)return;
     if(!help.hidden){if(ev.key==='Escape'||ev.key.toLowerCase()==='h')help.hidden=true;return;}
     if(['ArrowRight','ArrowDown','PageDown',' '].includes(ev.key)){ev.preventDefault();next()}
@@ -340,8 +340,8 @@
     else if(ev.key==='Home'){ev.preventDefault();show(0)}else if(ev.key==='End'){ev.preventDefault();show(pages.length-1)}
     else if(ev.key.toLowerCase()==='f'){ev.preventDefault();fullscreen()}else if(ev.key.toLowerCase()==='h')toggleHelp();
   });
-  stage.addEventListener('click',ev=>{if(document.querySelector('#text-editor:not([hidden])')||performance.now()-swipeTime<500||innerWidth<=960||ev.target.closest('button,a,video,input,[data-reading-region]')||getSelection()?.toString())return;const r=stage.getBoundingClientRect();if((ev.clientX-r.left)/r.width<.28)prev();else next()});
-  let touch=null;stage.addEventListener('touchstart',ev=>{if(document.querySelector('#text-editor:not([hidden])')||ev.target.closest('video,input,button,[data-reading-region]'))return;touch={x:ev.changedTouches[0].clientX,y:ev.changedTouches[0].clientY}},{passive:true});
+  stage.addEventListener('click',ev=>{if(document.querySelector('#text-editor:not([hidden])')||performance.now()-swipeTime<500||ev.target.closest('button,a,video,input')||getSelection()?.toString())return;const r=stage.getBoundingClientRect();if((ev.clientX-r.left)/r.width<.28)prev();else next()});
+  let touch=null;stage.addEventListener('touchstart',ev=>{if(document.querySelector('#text-editor:not([hidden])')||ev.target.closest('video,input,button'))return;touch={x:ev.changedTouches[0].clientX,y:ev.changedTouches[0].clientY}},{passive:true});
   stage.addEventListener('touchend',ev=>{if(!touch)return;const dx=ev.changedTouches[0].clientX-touch.x,dy=ev.changedTouches[0].clientY-touch.y;touch=null;if(Math.abs(dx)>55&&Math.abs(dx)>Math.abs(dy)*1.5){swipeTime=performance.now();dx<0?next():prev()}},{passive:true});
   coverMotion.addEventListener('change', () => syncCoverWave(current === 0));
   window.addEventListener('hashchange',()=>{const n=Number(location.hash.slice(1));if(Number.isInteger(n)&&n>=1&&n<=pages.length)show(n-1)});

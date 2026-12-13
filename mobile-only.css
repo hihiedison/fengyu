@@ -1,0 +1,231 @@
+/* Desktop deliberately retains the previous version unchanged. */
+@media (max-width:760px) and (orientation:portrait) and (pointer:coarse){
+/* Local review version. Desktop choreography and source content are retained. */
+#presentation{width:100%;max-width:100%;min-width:0;grid-template-columns:minmax(0,1fr);min-height:0}
+#stage,.masthead,.toolbar,.slide,.case-sequence{min-width:0}
+#stage .slide>*,#stage .case-sequence>*{min-width:0}
+#stage .slide:not(.kind-cover):not(.kind-hero):not(.kind-digital):not(.kind-chapter){overflow-y:auto;overscroll-behavior:contain;scrollbar-width:thin}
+#stage .bilingual-profile .profile-full{justify-content:flex-start;overflow:visible;flex:none}
+#stage .bilingual-profile .resume-grid{flex:none}
+/* Keep the full card caption inside its frame, including its first line. */
+#stage .kind-phase{grid-template-rows:var(--phase-heading-height,auto) minmax(270px,1fr) var(--phase-footer-height,82px)}
+.photo-ribbon .panel-copy{padding:16px 22px}
+.photo-ribbon .panel-copy h2{font-size:clamp(23px,2.2vw,36px);line-height:1.25}
+.photo-ribbon .panel-copy .panel-number{font-size:clamp(44px,5vw,72px);line-height:1.05}
+.photo-ribbon .panel-copy p{font-size:clamp(16px,1.35vw,22px);line-height:1.45;margin-block:6px}
+.photo-ribbon .panel-copy small{font-size:13px;line-height:1.4}
+/* Readable table rather than scaling every cell down to fit a fixed height. */
+#stage .kind-recovery-flow .recovery-panel{flex:1 0 auto;min-height:0;overflow:visible}
+#stage .kind-recovery-flow .recovery-content{position:relative;inset:auto;width:100%;min-width:0;transform:none;gap:10px}
+#stage .original-recovery .flow-zh{font-size:17px;line-height:1.3}
+#stage .original-recovery .flow-en{font-size:14px;line-height:1.3;color:var(--accent)}
+#stage .recovery-total small,#stage .original-flow-note{font-size:13px;line-height:1.4}
+#stage .bilingual-process .process-track{flex-shrink:0}
+#stage .bilingual-process>.accent-line{flex-shrink:0;padding-bottom:10px}
+/* Full diagrams can be panned at readable size, without distorting artwork. */
+#stage .bilingual-sankey .sankey-image{overflow:auto;flex:1 0 360px;min-height:360px;max-width:100%;padding:0}
+#stage .bilingual-sankey .sankey-art{width:max(100%,1900px);height:840px;max-height:none;aspect-ratio:auto!important;flex:none}
+#stage .bilingual-sankey .sankey-stages{flex-wrap:wrap;flex:none;gap:14px 24px;font-size:17px!important}
+#stage .bilingual-sankey .sankey-stages .bi-en,#stage .bilingual-sankey .sankey-footer .source,#stage .bilingual-sankey .sankey-footer .source .bi-en{font-size:14px!important;line-height:1.4}
+#stage .kind-chain-redraw .chain-redraw-figure{overflow:auto;justify-content:flex-start;align-items:flex-start;flex:1 0 430px;min-height:430px}
+#stage .chain-redraw-figure .chain-stage-svg{min-width:1435px;height:665px;flex:none;overflow:visible}
+.diagram-reading-hint{flex:none;margin:0;color:var(--accent);font:14px/1.5 Arial,"Microsoft JhengHei",sans-serif}
+.kind-chain-redraw .diagram-reading-hint{color:#485A4E}
+@media(min-width:1100px) and (min-height:900px){
+ #stage .chain-redraw-figure .chain-stage-svg{width:100%;min-width:0;height:100%}
+ #stage .kind-chain-redraw .chain-redraw-figure{flex:1;min-height:0}
+}
+/* An actual short window needs content space, not smaller text. */
+@media(min-width:761px) and (max-height:680px){
+ #stage .bilingual-profile{align-items:start}
+ #stage .bilingual-profile .profile-photo{height:440px;min-height:440px}
+ #stage .bilingual-profile .resume-entry-en,#stage .bilingual-profile .bi-en{font-size:13px;line-height:1.3}
+ #stage .bilingual-profile .resume-rows{font-size:15px;line-height:1.35}
+ #stage .kind-phase .panel-pair{min-height:270px}
+ #stage .case-sequence{overflow-y:auto;display:block}
+ #stage .case-sequence>.heading{margin-bottom:20px}
+ #stage .case-sequence .case-columns{min-height:580px;flex:none}
+ #stage .case-sequence .case-detail{overflow:visible}
+ #stage .case-sequence .case-food-three{flex:none;grid-template-rows:160px auto}
+ #stage .case-sequence .case-food-three>figure>img{height:160px}
+ #stage .case-sequence .case-water-photos{flex:none;height:220px}
+}
+/* Touch layouts use the same assets, rounded frames and hierarchy in reading order. */
+@media(max-width:960px){
+ :root{--gutter:20px;--body:18px}
+ body #presentation{--masthead-height:104px;grid-template-rows:var(--masthead-height) minmax(0,1fr) 64px;padding-inline:20px;min-height:0}
+ .masthead{align-items:flex-start;justify-content:center;flex-direction:column;gap:8px;padding-block:10px}
+ .wordmark{--brand-mark-width:112px;flex:none}
+ .wordmark span{font-size:11px}
+ #chapter{font-size:13px;line-height:1.35;letter-spacing:0;max-width:100%;white-space:normal;overflow-wrap:anywhere}
+ #chapter>[lang=en]{font-size:13px}
+ .toolbar{gap:10px;min-width:0;background:inherit}
+ #short-title{display:none}
+ #progress{flex:1;width:40px;min-width:20px}
+ .actions{gap:6px;flex:none}
+ .actions button{width:34px;height:34px}
+ .counter strong{font-size:22px}
+ #stage .slide:not(.kind-cover):not(.kind-hero):not(.kind-digital):not(.kind-chapter),#stage .case-sequence{
+   display:flex;flex-direction:column;align-items:stretch;justify-content:flex-start;
+   inset:0;padding:24px 0;gap:22px;overflow:auto;
+ }
+ #stage .slide>*,#stage .case-sequence>*{flex-shrink:0;max-width:100%}
+ #stage .slide p,#stage .slide h1,#stage .slide h2,#stage .slide h3,#stage .case-sequence p{white-space:normal;overflow-wrap:break-word}
+ #stage .standard-heading{min-height:0;height:auto}
+ #stage .standard-heading>h1{font-size:clamp(28px,5vw,40px);line-height:1.3;white-space:normal}
+ #stage .standard-heading>.slide-title-en{font-size:16px;line-height:1.4;white-space:normal}
+ #stage .eyebrow{font-size:12px;line-height:1.5}
+ #stage :is(.bi-en,.resume-entry-en,.photo-caption-en,.route-step-en,.phase-caption-en,.p22-en,.case-subheading-en){font-size:14px;line-height:1.45;white-space:normal}
+ #stage :is(.source,.case-source,.wetwall-note){font-size:13px;line-height:1.5}
+ #stage .lead,#stage .body-lines p{font-size:18px;line-height:1.65}
+ /* Profile and statistics */
+ #stage .bilingual-profile .profile-photo{height:300px;min-height:300px;width:100%;max-height:none}
+ #stage .bilingual-profile .profile-full{width:100%;height:auto}
+ #stage .bilingual-profile .resume-grid{grid-template-columns:minmax(0,1fr);gap:24px}
+ #stage .bilingual-profile .resume-rows{font-size:17px;line-height:1.5}
+ #stage .bilingual-profile .resume-rows dd{font-size:15px}
+ #stage .bilingual-profile .resume-entry-en,#stage .bilingual-profile .bi-en{font-size:14px;line-height:1.45}
+ #stage .bilingual-profile .resume-rows>div{margin-bottom:12px}
+ #stage .bilingual-profile .resume-qualification,#stage .bilingual-profile .resume-expertise p{font-size:17px;line-height:1.5}
+ #stage .footprint-columns{grid-template-columns:minmax(0,1fr);row-gap:30px}
+ #stage .footprint-column .stat-value{font-size:80px}
+ #stage .footprint-column p{font-size:16px;line-height:1.5}
+ /* Phase ribbon is a stacked pair on touch, while desktop retains its transition. */
+ #stage .photo-ribbon{display:none!important}
+ #stage .kind-phase .panel-pair{display:grid;grid-template-columns:minmax(0,1fr);opacity:1;max-height:none;flex:none;gap:20px}
+ #stage .kind-phase .photo-panel{min-height:360px;height:360px;border-radius:20px}
+ #stage .kind-phase .panel-copy{padding:20px}
+ #stage .kind-phase .panel-copy h2{font-size:26px;line-height:1.35}
+ #stage .kind-phase .panel-copy p{font-size:17px;line-height:1.5}
+ #stage .demolition-stages{grid-template-columns:minmax(0,1fr);gap:16px}
+ #stage .demolition-stages>div{display:block}
+ #stage .demolition-stages :is(dt,dd){font-size:16px;line-height:1.5}
+ #stage .demolition-context-photos,#stage .demolition-context-points{display:grid;grid-template-columns:minmax(0,1fr);height:auto;gap:20px}
+ #stage .demolition-context-photos .demolition-context-image{height:250px;aspect-ratio:auto}
+ #stage .demolition-context-photos figure{display:block}
+ #stage .demolition-context-photos figcaption p{font-size:16px}
+ #stage .demolition-context-points p{font-size:17px;line-height:1.6}
+ #stage .demolition-context-points p[lang=en]{font-size:14px}
+ #stage .process-track{display:flex;flex-direction:column;margin:0;gap:24px}
+ #stage .process-step{display:block}
+ #stage .process-scene{width:100%;max-width:420px;height:auto;aspect-ratio:4/3;margin:0 0 16px}
+ #stage .process-scene img{width:100%;height:100%}
+ #stage .process-step h2{font-size:24px}
+ #stage .process-step p{font-size:17px;line-height:1.5}
+ /* Material pairs */
+ #stage .material-photo-layout .material-photos{position:relative;inset:auto;width:100%;height:270px;min-height:270px;flex:none;border-radius:20px;padding:0}
+ #stage .material-photo-layout .material-copy{display:flex;flex-direction:column;gap:18px;width:100%;height:auto;overflow:visible;padding:0}
+ #stage .material-photo-layout .material-intro{display:flex;flex-direction:column;min-height:0;gap:16px}
+ #stage .material-photo-layout .material-examples{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));height:auto;gap:14px;flex:none}
+ #stage .material-photo-layout .material-examples figure{display:block;height:auto;transform:none;min-height:0}
+ #stage .material-photo-layout .material-examples img{height:170px;width:100%;object-fit:cover}
+ #stage .material-photo-layout .material-photo-note{overflow:visible;min-height:0;height:auto}
+ #stage .material-photo-layout .route{flex-wrap:wrap;margin:0}
+ #stage .material-photo-layout .route>div{min-width:0;flex:1 1 40%;font-size:16px}
+ #stage .structural-pair .panel-pair{display:grid;grid-template-columns:minmax(0,1fr);flex:none}
+ #stage .structural-pair .photo-panel{height:420px;min-height:420px;border-radius:20px}
+ /* Table: horizontal reading at a real text size, not a miniature table. */
+ #stage .kind-recovery-flow{inset:0;padding-inline:0}
+ #stage .kind-recovery-flow .recovery-panel{margin:0;overflow-x:auto;flex:none}
+ #stage .kind-recovery-flow .recovery-content{width:880px;min-width:880px;transform:none}
+ #stage .recovery-footer{grid-template-columns:minmax(0,1fr);text-align:left}
+ #stage .original-flow-note{text-align:left}
+ #stage .sankey-heading{display:block}
+ #stage .bilingual-sankey .floor-area{align-items:flex-start;font-size:18px;margin-top:14px;white-space:normal}
+ #stage .bilingual-sankey .sankey-image{flex:none;height:520px;min-height:520px;overflow:auto}
+ #stage .bilingual-sankey .sankey-art{width:1900px;height:840px;max-width:none}
+ #stage .kind-chain-redraw .chain-redraw-figure{flex:none;height:520px;min-height:520px;overflow:auto}
+ #stage .chain-redraw-figure .chain-stage-svg{width:1435px;min-width:1435px;max-width:none;height:665px}
+ /* Selection sequence: real flow height keeps 04 and notes below the question. */
+ #stage .bilingual-wetwall :is(.p22-content,.p22-footer){display:grid;grid-template-columns:minmax(0,1fr);gap:24px;height:auto;min-height:0}
+ #stage .bilingual-wetwall .p22-case{display:block}
+ #stage .bilingual-wetwall .p22-figure{display:grid;grid-template-columns:minmax(0,1fr);gap:12px;height:auto}
+ #stage .bilingual-wetwall .p22-diagram{height:280px;min-height:280px}
+ #stage .bilingual-wetwall .p22-label{font-size:14px}
+ #stage .bilingual-wetwall .p22-mortar{font-size:17px}
+ #stage .bilingual-wetwall .p22-selection{display:flex;flex-direction:column;gap:18px}
+ #stage .bilingual-wetwall .p22-priorities{gap:8px}
+ #stage .bilingual-wetwall .p22-criterion{font-size:18px;display:block;padding:12px 6px}
+ #stage .bilingual-wetwall .p22-future{display:flex;flex-direction:column;gap:18px;align-items:stretch}
+ #stage .bilingual-wetwall .p22-future>div:first-child{display:flex;flex-direction:column;gap:12px}
+ #stage .bilingual-wetwall .p22-future :is(h3,.p22-future-kicker){display:block;white-space:normal;font-size:19px}
+ #stage .bilingual-wetwall .p22-footer p{font-size:17px;line-height:1.5}
+ /* Shared case slides: photo and caption use natural heights. */
+ #stage .case-sequence>.heading{margin:0}
+ #stage .case-sequence .case-columns{display:flex;flex-direction:column;gap:24px;min-height:0}
+ #stage .case-sequence .case-column{height:auto;min-height:0;flex:none}
+ #stage .case-sequence :is(.case-cover,.case-detail)[inert]{display:none}
+ #stage .case-sequence .case-cover:not([inert]){position:relative;inset:auto;min-height:340px}
+ #stage .case-sequence .case-detail:not([inert]){position:relative;inset:auto;height:auto;overflow:visible;gap:18px}
+ #stage .case-sequence .case-food-three{display:flex;flex-direction:column;gap:22px;flex:none;padding:0}
+ #stage .case-sequence .case-food-three>figure{display:grid;grid-template-columns:minmax(0,38%) minmax(0,1fr);grid-template-rows:auto;gap:14px;align-items:start}
+ #stage .case-sequence .case-food-three>figure>img{grid-area:auto;width:100%;height:150px;min-height:150px;object-fit:cover}
+ #stage .case-sequence .case-food-three>figure>figcaption{grid-area:auto;min-width:0;padding:10px 0}
+ #stage .case-sequence .case-food-three h3{font-size:20px}
+ #stage .case-sequence .case-food-three figcaption>p{font-size:16px;line-height:1.5}
+ #stage .case-sequence .case-food-three h3 .case-subheading-en{font-size:14px}
+ #stage .case-sequence .case-water-photos{height:220px;flex:none;min-height:220px}
+ #stage .case-sequence .case-water-steps{grid-template-columns:minmax(0,1fr);gap:18px}
+ #stage .case-sequence .case-water-steps b{font-size:18px}
+ #stage .case-sequence .case-food-origin p,#stage .case-sequence .case-water-lead{font-size:18px;line-height:1.5}
+ #stage .kind-closing .closing-skyline-wrap{width:100%;overflow:auto;flex:none}
+ #stage .kind-closing .closing-skyline{width:900px;min-width:900px;max-width:none}
+ /* Cover remains a cover, with a readable title rather than a clipped line. */
+ body[data-cover=true] #presentation{grid-template-rows:0 minmax(0,1fr) 64px;padding:0}
+ #stage .kind-cover{overflow:auto}
+ #stage .kind-cover .cover-event{left:6%;right:6%;top:6%;width:auto;max-width:88%}
+ #stage .kind-cover .cover-event h2{font-size:20px;line-height:1.45;white-space:normal}
+ #stage .kind-cover .event-theme{font-size:14px;line-height:1.5}
+ #stage .kind-cover .cover-main{left:6%;right:6%;top:48%;width:auto;max-width:88%;text-align:left}
+ #stage .kind-cover .cover-main h1{font-size:28px;white-space:normal;line-height:1.4}
+ #stage .kind-cover .cover-english{font-size:17px;line-height:1.4}
+ #stage .kind-cover .cover-speaker{font-size:18px}
+}
+@media(max-width:460px){
+ #progress{display:none}
+ .toolbar{justify-content:space-between;gap:6px}
+ #help-toggle{display:none}
+ .actions{margin-left:auto;gap:5px}
+ #stage .material-photo-layout .material-examples{grid-template-columns:minmax(0,1fr)}
+ #stage .material-photo-layout .material-examples img{height:220px}
+}
+@media(max-width:960px) and (max-height:550px){
+ body #presentation{--masthead-height:80px;grid-template-rows:80px minmax(0,1fr) 52px}
+ .masthead{padding-block:6px;gap:4px}.wordmark{--brand-mark-width:90px}.wordmark span{display:none}
+ #stage .kind-cover{min-height:600px}
+ body[data-cover=true] #presentation{grid-template-rows:0 minmax(0,1fr) 52px}
+}
+/* Keep diagram English above 14px even when vertical bands are stretched. */
+#stage .bilingual-sankey .sankey-art{height:1100px;width:max(100%,2100px)}
+@media(max-width:960px){
+ #presentation #chapter{color:#FBE3D6;text-shadow:0 1px 3px #1b2b21,0 0 4px #1b2b21;align-self:stretch;text-align:left}
+ body:has(.kind-chain-redraw.active) #presentation #chapter{color:#485A4E;text-shadow:none}
+ #stage .bilingual-sankey .sankey-art{height:1100px;width:2100px}
+}
+/* Shared caption floors; preserve the established hierarchy and accent palette. */
+#stage .bilingual-profile :is(.resume-entry-en,.resume-qualification .bi-en,.resume-expertise .bi-en){font-size:13px;line-height:1.35}
+#stage .bilingual-material-captions .photo-caption-en,#stage .bilingual-material-steps .route-step-en{font-size:13px;line-height:1.4}
+#stage .case-sequence .case-subheading-en{font-size:13px;line-height:1.4}
+@media(max-width:960px){
+ #stage .bilingual-profile :is(.bi-en,.resume-entry-en),#stage .bilingual-material-captions .photo-caption-en,#stage .bilingual-material-steps .route-step-en,#stage .case-sequence .case-subheading-en,
+ #stage .kind-phase .standard-heading>.phase-note-en,#stage .demolition-context-photos figcaption p[lang=en],#stage .kind-digital .slide-title-en{font-size:14px;line-height:1.45}
+ #stage .chapter-brand p{font-size:13px;line-height:1.4}
+ #stage .case-sequence .case-food-three figcaption>span,#stage .case-sequence .case-water-steps span{font-size:13px}
+}
+.photo-ribbon .panel-copy small .phase-caption-en,#stage .kind-phase .panel-copy small .phase-caption-en{font-size:13px;line-height:1.4}
+#stage .case-sequence .case-food-three h3 .case-subheading-en,#stage .case-sequence .case-water-steps .case-subheading-en{font-size:13px;line-height:1.4}
+#stage .bilingual-wetwall .p22-label .p22-en{font-size:13px;line-height:1.3}
+@media(min-width:961px){
+ #stage .kind-recovery-flow{padding-block:12px;gap:8px}
+ #stage .kind-recovery-flow>.diagram-reading-hint{display:none}
+ #stage .kind-recovery-flow .original-recovery{border-spacing:6px 3px}
+ #stage .kind-recovery-flow .original-recovery :is(th,td){padding:3px 8px}
+ #stage .kind-recovery-flow .original-recovery .flow-zh{font-size:16px;line-height:1.2}
+ #stage .kind-recovery-flow .original-recovery .flow-en{font-size:13px;line-height:1.2}
+ #stage .kind-recovery-flow .residual-incineration{margin-top:10px;padding-top:6px}
+}
+@media(max-width:960px){
+ #stage .case-sequence .case-food-three h3 .case-subheading-en,#stage .case-sequence .case-water-steps .case-subheading-en{font-size:14px;line-height:1.45}
+}
+
+}

@@ -1,0 +1,32 @@
+/* Explicit preview modes only. Original presentation CSS stays untouched. */
+html:is([data-view-mode="window"],[data-view-mode="short"]) { --window-row-leading:1.16; --window-section-gap:8px; }
+html[data-view-mode="short"] { --window-row-leading:1.1; --window-section-gap:5px; }
+html[data-view-mode] #stage .bilingual-profile { padding-block:6px; }
+html[data-view-mode] #stage .bilingual-profile .profile-heading { margin-bottom:8px; }
+html[data-view-mode] #stage .bilingual-profile .resume-column { gap:var(--window-section-gap); }
+html[data-view-mode] #stage .bilingual-profile .resume-section { padding-top:4px; }
+html[data-view-mode] #stage .bilingual-profile .resume-section>h2 { margin-bottom:4px; line-height:1.16; }
+html[data-view-mode] #stage .bilingual-profile .resume-rows { line-height:var(--window-row-leading); }
+html[data-view-mode] #stage .bilingual-profile .resume-rows>div { margin-block:0 2px; }
+html[data-view-mode] #stage .bilingual-profile .resume-entry-en { line-height:1.1; margin-top:0; }
+html[data-view-mode] #stage .bilingual-profile :is(.resume-qualification,.resume-expertise p) { line-height:var(--window-row-leading); margin-block:2px 4px; }
+html[data-view-mode] #stage .bilingual-profile :is(.resume-qualification,.resume-expertise) .bi-en { line-height:1.1; margin-top:0; }
+html[data-view-mode] body:has(.kind-phase[data-page="4"].active) .photo-ribbon .photo-panel:nth-child(-n+2) .panel-copy,
+html[data-view-mode] #stage .kind-phase[data-page="4"] .panel-copy { padding-block:12px; }
+html[data-view-mode] body:has(.kind-phase[data-page="4"].active) .photo-ribbon .photo-panel:nth-child(-n+2) :is(.panel-copy p,.panel-copy small),
+html[data-view-mode] #stage .kind-phase[data-page="4"] :is(.panel-copy p,.panel-copy small) { line-height:1.25; margin-block:4px; }
+html[data-view-mode] body:has(.kind-phase[data-page="4"].active) .photo-ribbon .photo-panel:nth-child(-n+2) .phase-caption-en,
+html[data-view-mode] #stage .kind-phase[data-page="4"] .phase-caption-en { line-height:1.15; margin-top:2px; }
+html[data-view-mode] #stage .bilingual-process { row-gap:8px; }
+html[data-view-mode] #stage .bilingual-process .lead { margin-block:8px; line-height:1.25; }
+html[data-view-mode] #stage .bilingual-process .lead .bi-en { line-height:1.2; margin-top:3px; }
+html[data-view-mode] #stage .bilingual-process .process-track { margin-block:6px; }
+html[data-view-mode] #stage .bilingual-process .process-step h2 { margin-bottom:6px; line-height:1.2; }
+html[data-view-mode] #stage .bilingual-process .process-step h2 .bi-en { line-height:1.15; min-height:0; }
+html[data-view-mode] #stage .bilingual-process .process-step p { line-height:1.25; }
+html[data-view-mode] #stage .bilingual-process .process-step p .bi-en { line-height:1.2; margin-top:3px; }
+html[data-view-mode] #stage .bilingual-process .accent-line { margin-block:6px; line-height:1.25; }
+html[data-view-mode] #stage .bilingual-process .accent-line .bi-en { line-height:1.2; margin-top:3px; }
+html[data-view-mode="short"] #stage .bilingual-process .process-scene { margin-bottom:2px; }
+html[data-view-mode="short"] #stage .bilingual-process .process-track { margin-block:2px; }
+html[data-view-mode="short"] #stage .bilingual-process { row-gap:4px; }
