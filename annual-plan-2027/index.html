@@ -378,6 +378,12 @@ body,.top,.bottom{background:#F7F8F6;font-family:"Microsoft JhengHei",sans-serif
 .opening-download{display:inline-block;padding:9px 14px;background:#387F79;color:#fff;border-radius:5px;text-decoration:none;font-size:16px}
 
 .opening-cat.opening-no-example,.opening-cat.opening-no-example span,.opening-cat.opening-no-example small{color:#808080!important}
+
+/* Fill the left demonstration column to the same bottom edge as the right card. */
+.owner-change-inline .oc-column-grid{align-items:stretch}
+.owner-change-inline .oc-left-column{min-height:0}
+.owner-change-inline .oc-left-column .oc-inline-frame{flex:1 1 0;height:0;min-height:0;max-height:none}
+.owner-change-inline .oc-left-summary,.owner-change-inline .oc-inline-label,.owner-change-inline .oc-inline-example{flex-shrink:0}
 </style></head><body>
 <header class="top"><span class="brand">北區工程處　專管中心</span><div class="top-actions"><button id="menuBtn">目錄</button><button id="mapBtn">心智圖</button><button id="notesBtn">本頁筆記</button><button id="fullscreenBtn" class="optional">全螢幕</button><button id="printBtn" class="optional">列印</button></div></header>
 <main id="slides"></main><footer class="bottom"><span class="bottom-title" id="bottomTitle"></span><div class="nav"><button id="prev">上一頁</button><span class="count" id="counter"></span><button id="next">下一頁</button></div><span class="bottom-version">逐頁討論 V61</span></footer><div id="progress" class="progress"></div>
@@ -906,13 +912,7 @@ function ownerHtml(name){
 }
 function allocationHtml(name){
  let h=d.allocationPages[name];if(!h)return '';
- h=h.replace(/<link\b[^>]*href=["']([^"']+)["'][^>]*>/gi,(m,url)=>d.allocationAssets[url]!==undefined?'<style>'+d.allocationAssets[url]+'
-/* Fill the left demonstration column to the same bottom edge as the right card. */
-.owner-change-inline .oc-column-grid{align-items:stretch}
-.owner-change-inline .oc-left-column{min-height:0}
-.owner-change-inline .oc-left-column .oc-inline-frame{flex:1 1 0;height:0;min-height:0;max-height:none}
-.owner-change-inline .oc-left-summary,.owner-change-inline .oc-inline-label,.owner-change-inline .oc-inline-example{flex-shrink:0}
-</style>':m);
+ h=h.replace(/<link\b[^>]*href=["']([^"']+)["'][^>]*>/gi,(m,url)=>d.allocationAssets[url]!==undefined?'<style>'+d.allocationAssets[url]+'</style>':m);
  h=h.replace(/<script\b[^>]*src=["']([^"']+)["'][^>]*>\s*<\/script>/gi,(m,url)=>d.allocationAssets[url]!==undefined?'<script>'+d.allocationAssets[url].replace(/<\/script/gi,'<\\/script')+'</scr'+'ipt>':m);
  h=h.replace(/href=["']([^"']+\.html)["']/gi,(m,url)=>d.allocationPages[url]!==undefined?'href="#" data-allocation-page="'+url+'"':m);
  const bridge='<script>document.addEventListener("click",function(e){var a=e.target.closest("[data-allocation-page],tr[data-href]");if(a){e.preventDefault();e.stopImmediatePropagation();parent.postMessage({allocationPage:a.dataset.allocationPage||a.dataset.href},"*")}},true)</scr'+'ipt>';
